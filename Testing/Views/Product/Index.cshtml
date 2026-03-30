@@ -14,7 +14,7 @@
     @foreach (var product in @Model)
     {
         <tr>
-            <td>@product.ProductID</td>
+            <td><a href=/Product/ViewProduct/@product.ProductID>@product.ProductID</a></td>@*<td>@product.ProductID</td>*@@*So, on the webpage where it would normally list the Products alongside their IDs, the ID listed next to each product now becomes clickable -- a link to another page.*@
             <td>@product.Name</td>
             <td>@product.Price</td>
             <td>@product.CategoryID</td>
