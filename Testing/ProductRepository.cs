@@ -26,6 +26,12 @@ namespace Testing
         {
             return _conn.QuerySingle<Product>("SELECT * FROM PRODUCTS WHERE PRODUCTID = @id", new { id = id });//utilized SQL scripting to generate what we want our database to do when we call this method in our controller for product.
         }//be aware that any SQL syntactic errors won't show up until runtime, and when they do.... try referring back to older SQL projects that showcase proper syntax in SQL.... I ran into a runtime error because of this.
+
+        public void UpdateProduct(Product product)
+        {
+            _conn.Execute("UPDATE products SET Name = @name, Price = @price WHERE ProductID = @id", new { name = product.Name, price = product.Price, id = product.ProductID });//here, we aren't necessarily returning anything, or requesting a display of data, but instead, we are executing something, as in providing a user accessing our webpage with the ability to update a listed product in real time.
+        }
+
     }
 }
 

@@ -2,7 +2,7 @@
 
 <h3>@Model.Name Information</h3><!--Notice how there's no foreach loop used here, like it was implemented in the index.cshtml file.-->
 
-<table class="table">
+<table class="table"><!--So, why were we able to erase all of the previous code here in the ViewProduct cshtml file for just viewing all of our products, but we're still keeping such for updating and viewing individual products?-->
     <tr>
         <th>Product ID</th>
         <th>Name</th>
@@ -21,3 +21,6 @@
     </tr>
 </table><!--Don't even have to start a new page to load all of the changes made so far -- if a page featuring all of this programming is already open on your local host server, then just save the chnages made here in VSC, and refresh that page.-->
 
+<div style="display: block">
+    <a href="/Product/UpdateProduct/@Model.ProductID">Update this Product</a>
+</div>
