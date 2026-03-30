@@ -31,6 +31,24 @@ namespace Testing
         {
             _conn.Execute("UPDATE products SET Name = @name, Price = @price WHERE ProductID = @id", new { name = product.Name, price = product.Price, id = product.ProductID });//here, we aren't necessarily returning anything, or requesting a display of data, but instead, we are executing something, as in providing a user accessing our webpage with the ability to update a listed product in real time.
         }
+        public void InsertProduct(Product productToInsert)//Try to keep these in order of how they were organized within the IProductRepository file.... it's just easier to know what's what.
+        {
+            _conn.Execute("INSERT INTO products (NAME, PRICE, CATEGORYID) VALUES (@name, @price, @categoryID);", new { name = productToInsert.Name, price = productToInsert.Price, categoryID = productToInsert.CategoryID });
+        }
+
+        public IEnumerable<Category> GetCategories()
+        {
+            return _conn.Query<Category>("SELECT * FROM categories;");
+        }
+
+        public Product AssignCategory()
+        {
+            var categoryList = GetCategories();
+            var product = new Product();
+            product.Categories = categoryList;
+            return product;
+        }
+
 
     }
 }

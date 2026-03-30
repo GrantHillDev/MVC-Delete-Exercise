@@ -1,6 +1,11 @@
 ﻿@model IEnumerable<Product>
 
 <h2>Products</h2>
+
+<div style="display: block"><!--Why did we have to place this block of code up here? between the.... oh.... is it because this is where it will display on the webpage?-->
+    <a href="/Product/InsertProduct/">Create a New Product</a>
+</div>
+
 <table class="table">
     <tr>
         <th>ID</th>
